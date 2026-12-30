@@ -18,7 +18,7 @@ export const SITE_CONFIG = {
   email: 'devmrityunjaykr@gmail.com',
   inquiryEndpoint:
     'https://script.google.com/macros/s/AKfycbykiO5r8bzevueQ-3qyYaIHsQG_oMAiPmLh1hMY_ACoKCnnGiDnvUnawkCt_fmsC1Vm/exec',
-  whatsappNumber: '919876543210',
+  whatsappNumber: '916206455413',
   whatsappMessage:
     "Hi MSKodex Labs, I'd like to discuss a software, web, or AI project.",
   responseGuarantee: 'Replies within 2 hours',
