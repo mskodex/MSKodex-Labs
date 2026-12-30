@@ -1,0 +1,6 @@
+{
+  "name": "MSCodex Labs",
+  "description": "AI, software, and web engineering studio building AI-powered applications, SaaS MVPs, custom ERPs, and high-impact web experiences.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,393 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-obsidian: #090D16;
+  --color-slate-border: #1E293B;
+  --color-cyan-accent: #06B6D4;
+  --color-emerald-accent: #10B981;
+}
+
+@layer base {
+  html {
+    background-color: #090D16;
+    color: #F1F5F9;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 6.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      scroll-padding-top: 5rem;
+    }
+  }
+
+  body {
+    background-color: #090D16;
+    color: #F1F5F9;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    .marquee-track {
+      animation: none !important;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.glass-surface {
+  background: linear-gradient(
+    180deg,
+    rgba(15, 23, 42, 0.66) 0%,
+    rgba(9, 13, 22, 0.74) 100%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Smooth animated border glow on hover for cards (service, industry, template, pricing) */
+.glass-card-glow {
+  position: relative;
+}
+
+.glass-card-glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(
+    125deg,
+    rgba(6, 182, 212, 0.78),
+    rgba(79, 70, 229, 0.65),
+    rgba(16, 185, 129, 0.5),
+    rgba(6, 182, 212, 0.78)
+  );
+  background-size: 260% 260%;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 2;
+}
+
+.glass-card-glow:hover::before,
+.glass-card-glow:focus-within::before {
+  opacity: 1;
+  animation: border-glow-shift 5s linear infinite;
+}
+
+@keyframes border-glow-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Crisp dark architectural dot + line tech grid */
+.subtle-grid-bg {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(51, 65, 85, 0.52) 1px, transparent 0),
+    linear-gradient(to right, rgba(30, 41, 59, 0.38) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 41, 59, 0.38) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.global-tech-grid {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(51, 65, 85, 0.42) 1px, transparent 0),
+    linear-gradient(to right, rgba(30, 41, 59, 0.24) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 41, 59, 0.24) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Slow ambient aurora drift & breathing loops (compositor-only) */
+@keyframes aurora-drift-a {
+  0%,
+  100% {
+    transform: translate3d(-50%, 0, 0) scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: translate3d(-44%, 28px, 0) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes aurora-drift-b {
+  0%,
+  100% {
+    transform: translate3d(50%, 0, 0) scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(42%, -32px, 0) scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes aurora-drift-c {
+  0%,
+  100% {
+    transform: translate3d(-50%, 0, 0) scale(0.96);
+    opacity: 0.78;
+  }
+  50% {
+    transform: translate3d(-54%, -22px, 0) scale(1.06);
+    opacity: 1;
+  }
+}
+
+.animate-aurora-a {
+  animation: aurora-drift-a 19s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-aurora-b {
+  animation: aurora-drift-b 23s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-aurora-c {
+  animation: aurora-drift-c 27s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Animated laser-like data pulse beams traveling along the 56px Hero grid */
+@keyframes beam-x-ltr {
+  0% {
+    transform: translate3d(-120%, 0, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  55% {
+    opacity: 0.65;
+  }
+  72% {
+    transform: translate3d(125vw, 0, 0);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(125vw, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes beam-x-rtl {
+  0% {
+    transform: translate3d(125vw, 0, 0);
+    opacity: 0;
+  }
+  14% {
+    opacity: 0.85;
+  }
+  55% {
+    opacity: 0.55;
+  }
+  70% {
+    transform: translate3d(-120%, 0, 0);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(-120%, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes beam-y-ttb {
+  0% {
+    transform: translate3d(0, -140%, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  55% {
+    opacity: 0.55;
+  }
+  74% {
+    transform: translate3d(0, 760px, 0);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(0, 760px, 0);
+    opacity: 0;
+  }
+}
+
+.hero-beam-h {
+  position: absolute;
+  left: 0;
+  height: 1px;
+  width: 180px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(6, 182, 212, 0.95) 60%,
+    rgba(165, 243, 252, 1) 100%
+  );
+  box-shadow: 0 0 12px 1px rgba(6, 182, 212, 0.55);
+  will-change: transform, opacity;
+}
+
+.hero-beam-h-indigo {
+  position: absolute;
+  left: 0;
+  height: 1px;
+  width: 210px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    rgba(165, 180, 252, 1) 0%,
+    rgba(79, 70, 229, 0.95) 45%,
+    transparent 100%
+  );
+  box-shadow: 0 0 12px 1px rgba(99, 102, 241, 0.5);
+  will-change: transform, opacity;
+}
+
+.hero-beam-v {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 150px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(6, 182, 212, 0.85) 65%,
+    rgba(165, 243, 252, 0.95) 100%
+  );
+  box-shadow: 0 0 10px 1px rgba(6, 182, 212, 0.45);
+  will-change: transform, opacity;
+}
+
+.hero-beam-v-indigo {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 170px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(79, 70, 229, 0.9) 65%,
+    rgba(199, 210, 254, 0.95) 100%
+  );
+  box-shadow: 0 0 10px 1px rgba(99, 102, 241, 0.45);
+  will-change: transform, opacity;
+}
+
+.beam-anim-ltr-1 {
+  animation: beam-x-ltr 9.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.beam-anim-ltr-2 {
+  animation: beam-x-ltr 13s cubic-bezier(0.22, 1, 0.36, 1) 4.2s infinite;
+}
+
+.beam-anim-rtl-1 {
+  animation: beam-x-rtl 11.5s cubic-bezier(0.22, 1, 0.36, 1) 2s infinite;
+}
+
+.beam-anim-ttb-1 {
+  animation: beam-y-ttb 10.5s cubic-bezier(0.22, 1, 0.36, 1) 1.4s infinite;
+}
+
+.beam-anim-ttb-2 {
+  animation: beam-y-ttb 14s cubic-bezier(0.22, 1, 0.36, 1) 5.8s infinite;
+}
+
+.beam-anim-ttb-3 {
+  animation: beam-y-ttb 12s cubic-bezier(0.22, 1, 0.36, 1) 8.4s infinite;
+}
+
+.hero-spotlight {
+  background: radial-gradient(
+    520px circle at var(--spot-x, 50%) var(--spot-y, 35%),
+    rgba(6, 182, 212, 0.14),
+    rgba(79, 70, 229, 0.08) 42%,
+    transparent 74%
+  );
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee-container:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.glow-cyan-btn {
+  box-shadow: 0 0 24px -6px rgba(6, 182, 212, 0.55);
+}
+
+.glow-cyan-btn:hover {
+  box-shadow: 0 0 32px -4px rgba(6, 182, 212, 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-aurora-a,
+  .animate-aurora-b,
+  .animate-aurora-c,
+  .beam-anim-ltr-1,
+  .beam-anim-ltr-2,
+  .beam-anim-rtl-1,
+  .beam-anim-ttb-1,
+  .beam-anim-ttb-2,
+  .beam-anim-ttb-3,
+  .glass-card-glow:hover::before,
+  .glass-card-glow:focus-within::before {
+    animation: none !important;
+  }
+}
