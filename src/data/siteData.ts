@@ -1,3 +1,10 @@
+import notesVidyaImg from '../assets/images/portfolio_notes_marketplace_1798573690508.jpg';
+import freshoImg from '../assets/images/template_fresho_produce_1798631002533.jpg';
+import smartMartImg from '../assets/images/template_smartmart_grocery_1798631001172.jpg';
+import mediCareImg from '../assets/images/template_medicare_clinic_1798631002469.jpg';
+import woodCraftImg from '../assets/images/template_woodcraft_furniture_1798631003937.jpg';
+import studyHubImg from '../assets/images/template_studyhub_library_1798631002815.jpg';
+
 /**
  * Easy-to-edit studio URLs, contact links, and founder profile configuration.
  * Replace placeholder URLs (e.g., https://github.io and #demo-*) with your live links.
@@ -454,7 +461,7 @@ export const PROJECTS: ProjectItem[] = [
     isExternal: true,
     externalCtaLabel: 'Visit Live Site',
     previewType: 'image',
-    image: '/src/assets/images/portfolio_notes_marketplace_1798573690508.jpg',
+    image: notesVidyaImg,
     imageAlt: 'NotesVidya digital study material and notes marketplace showcase',
     techStack: ['React', 'Next.js', 'Node.js', 'Razorpay API', 'OTP Auth'],
     outcome: 'Live platform with anti-leak instant digital delivery',
@@ -522,7 +529,7 @@ export const PROJECTS: ProjectItem[] = [
     isDemoTemplate: true,
     templateKey: 'fresho',
     previewType: 'image',
-    image: '/src/assets/images/template_fresho_produce_1798631002533.jpg',
+    image: freshoImg,
     imageAlt: 'Fresho fresh vegetable and fruits store template preview',
     techStack: ['React', 'Tailwind CSS', 'WhatsApp Order', 'Admin Ready'],
     outcome: 'Launch-ready daily rate list & WhatsApp order flow',
@@ -557,7 +564,7 @@ export const PROJECTS: ProjectItem[] = [
     isDemoTemplate: true,
     templateKey: 'smartmart',
     previewType: 'image',
-    image: '/src/assets/images/template_smartmart_grocery_1798631001172.jpg',
+    image: smartMartImg,
     imageAlt: 'SmartMart online grocery and supermarket store template preview',
     techStack: ['Next.js', 'Product Catalog', 'Cart & Inquiry', 'Mobile-First'],
     outcome: 'Full supermarket catalog with search & delivery slots',
@@ -592,7 +599,7 @@ export const PROJECTS: ProjectItem[] = [
     isDemoTemplate: true,
     templateKey: 'medicare',
     previewType: 'image',
-    image: '/src/assets/images/template_medicare_clinic_1798631002469.jpg',
+    image: mediCareImg,
     imageAlt: 'MediCare clinic and healthcare portal template preview',
     techStack: ['React', 'Appointment Booking', 'Patient Inquiry', 'SEO Ready'],
     outcome: 'Streamlined online OPD booking & diagnostic info hub',
@@ -627,7 +634,7 @@ export const PROJECTS: ProjectItem[] = [
     isDemoTemplate: true,
     templateKey: 'woodcraft',
     previewType: 'image',
-    image: '/src/assets/images/template_woodcraft_furniture_1798631003937.jpg',
+    image: woodCraftImg,
     imageAlt: 'WoodCraft modern furniture showroom template preview',
     techStack: ['UI/UX Showcase', 'Gallery Filter', 'Lead Capture', 'Fast Load'],
     outcome: 'High-trust editorial showcase with custom quote leads',
@@ -662,7 +669,7 @@ export const PROJECTS: ProjectItem[] = [
     isDemoTemplate: true,
     templateKey: 'studyhub',
     previewType: 'image',
-    image: '/src/assets/images/template_studyhub_library_1798631002815.jpg',
+    image: studyHubImg,
     imageAlt: 'StudyHub self-study reading library portal template preview',
     techStack: ['React', 'Seat/Shift Management', 'Admission Form', 'Admin Dashboard'],
     outcome: 'Digital desk booking, shift schedules & student onboarding',

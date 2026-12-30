@@ -89,6 +89,107 @@ function PortfolioGraphicPreview() {
   );
 }
 
+function ThemedMockupFallback({ project }: { project: ProjectItem }) {
+  const themeMap: Record<
+    string,
+    { bg: string; bar: string; accent: string; chip: string; label: string; rows: string[] }
+  > = {
+    fresho: {
+      bg: 'from-[#F0FDF4] via-white to-[#DCFCE7]',
+      bar: 'bg-[#15803D]',
+      accent: 'text-[#14532D]',
+      chip: 'bg-[#15803D]/12 text-[#166534]',
+      label: 'Daily Fresh Rate List',
+      rows: ['Tomatoes · ₹38/kg', 'Spinach · ₹20/bunch', 'Apples · ₹145/kg'],
+    },
+    smartmart: {
+      bg: 'from-[#ECFDF5] via-white to-[#FEF3C7]/60',
+      bar: 'bg-[#047857]',
+      accent: 'text-[#065F46]',
+      chip: 'bg-[#92400E]/12 text-[#92400E]',
+      label: 'Supermarket Catalog',
+      rows: ['Wheat Atta · ₹245', 'Fresh Milk · ₹56', 'Slot · 5–7 PM'],
+    },
+    medicare: {
+      bg: 'from-[#F0FDFA] via-white to-[#CCFBF1]/60',
+      bar: 'bg-[#0F766E]',
+      accent: 'text-[#115E59]',
+      chip: 'bg-[#0F766E]/12 text-[#0F766E]',
+      label: 'OPD & Diagnostics',
+      rows: ['General Physician · 9:30 AM', 'Cardiology · 11:00 AM', 'CBC Panel · ₹350'],
+    },
+    woodcraft: {
+      bg: 'from-[#FAF6F0] via-white to-[#EFE7DB]',
+      bar: 'bg-[#78350F]',
+      accent: 'text-[#78350F]',
+      chip: 'bg-[#78350F]/12 text-[#78350F]',
+      label: 'Room-Wise Showroom',
+      rows: ['Teak 3-Seater · 220 cm', 'Queen Bed · Sheesham', 'Studio Desk · Walnut'],
+    },
+    studyhub: {
+      bg: 'from-[#1E1B4B] via-[#272361] to-[#312E81]',
+      bar: 'bg-[#4338CA]',
+      accent: 'text-indigo-100',
+      chip: 'bg-indigo-400/20 text-indigo-100',
+      label: 'Live Seat & Shifts',
+      rows: ['Morning · ₹650/mo', 'Evening · ₹600/mo', 'Full Day · ₹1,200/mo'],
+    },
+  };
+
+  const theme = project.templateKey ? themeMap[project.templateKey] : null;
+  if (!theme) {
+    return (
+      <div className="flex aspect-video w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#090D16] via-[#0F172A] to-emerald-950/40 px-6 text-center">
+        <Layers className="h-7 w-7 text-[#06B6D4]" aria-hidden="true" />
+        <span className="text-xs font-medium text-slate-300">{project.title}</span>
+      </div>
+    );
+  }
+
+  const isDark = project.templateKey === 'studyhub';
+
+  return (
+    <div
+      className={`flex aspect-video w-full flex-col justify-between bg-gradient-to-br ${theme.bg} p-4 sm:p-5`}
+    >
+      <div className="flex items-center justify-between gap-2">
+        <span className={`inline-flex items-center gap-1.5 text-[11px] font-bold ${theme.accent}`}>
+          <span className={`h-2 w-2 rounded-full ${theme.bar}`} />
+          {project.title.split(' — ')[0]}
+        </span>
+        <span className={`rounded px-2 py-0.5 text-[10px] font-semibold ${theme.chip}`}>
+          {theme.label}
+        </span>
+      </div>
+
+      <div className="my-auto grid grid-cols-3 gap-2 pt-2">
+        {theme.rows.map((row) => (
+          <div
+            key={row}
+            className={`rounded-lg border px-2 py-2.5 text-[10px] font-medium leading-tight ${
+              isDark
+                ? 'border-indigo-300/20 bg-white/10 text-indigo-50'
+                : 'border-black/10 bg-white/90 text-slate-800 shadow-xs'
+            }`}
+          >
+            {row}
+          </div>
+        ))}
+      </div>
+
+      <div className="flex items-center justify-between">
+        <div className="flex gap-1.5">
+          <span className={`h-1.5 w-10 rounded-full ${theme.bar} opacity-80`} />
+          <span className={`h-1.5 w-6 rounded-full ${theme.bar} opacity-35`} />
+        </div>
+        <span className={`rounded-md px-2.5 py-1 text-[10px] font-semibold text-white ${theme.bar}`}>
+          Live UI
+        </span>
+      </div>
+    </div>
+  );
+}
+
 function ProjectPreview({ project }: { project: ProjectItem }) {
   const [imgFailed, setImgFailed] = useState(false);
 
@@ -97,12 +198,7 @@ function ProjectPreview({ project }: { project: ProjectItem }) {
   }
 
   if (imgFailed || !project.image) {
-    return (
-      <div className="flex aspect-video w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#090D16] via-[#0F172A] to-emerald-950/40 px-6 text-center">
-        <Layers className="h-7 w-7 text-[#06B6D4]" aria-hidden="true" />
-        <span className="text-xs font-medium text-slate-300">{project.title}</span>
-      </div>
-    );
+    return <ThemedMockupFallback project={project} />;
   }
 
   return (
